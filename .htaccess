@@ -1,0 +1,21 @@
+SetEnv APP_URL http://localhost:5000/tacheto
+SetEnv MYSQL_HOST localhost
+SetEnv MYSQL_PORT 3306
+SetEnv MYSQL_USER root
+SetEnv MYSQL_PASSWORD 
+SetEnv MYSQL_DATABASE tacheto
+
+# PHP upload limits for PDFs
+php_value upload_max_filesize 20M
+php_value post_max_size 20M
+php_value memory_limit 256M
+
+RewriteEngine On
+
+# Serve existing files/directories directly
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Route everything else to index.php
+RewriteRule ^ index.php [QSA,L] 
